@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            .content-box {
+                padding: 20px;
+                margin: 20px 0;
+                border: 2px solid #007BFF;
+                border-radius: 8px;
+                background-color: #f9f9f9;
+            }
+            .trigger-button {
+                background: #4CAF50;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 4px;
+                cursor: pointer;
+
+                transition: all 0.3s ease;
+            }
+
+            .trigger-button:hover {
+                background: #45a049;
+
+                transform: translateY(-1px);
+            }
+
+            .animated {
+                opacity: 0;
+                transform: translateY(20px);
+                animation: slideIn 0.5s forwards;
+            }
+
+            @keyframes slideIn {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+
+            .loading-indicator {
+                display: inline-block;
+                opacity: 0;
+                transition: opacity 0.3s;
+                margin-left: 8px;
+            }
+            .htmx-request .loading-indicator {
+                opacity: 1;
+            }
+
+            .loading-indicator::after {
+                content: '🗲';
+                animation: pulse 1s infinite;
+            }
+
+            @keyframes pulse {
+                50% {opacity: 0.5;}
+            }
+
+        </style>
+        <title>Working with HTMX</title>
+    </head>
+    <body>
+        <div class="content-box">
+            <h1>Hello from HTMX!</h1>
+            <button hx-get="/content" hx-target="#result" hx-swap="innerHTML" class="trigger-button">
+                Load Content <span class="loading-indicator"></span>
+            </button>
+            <div id = "result"></div>
+        </div>
+        <script src="https://unpkg.com/htmx.org@2.0.2"></script>
+    </body>
+</html>

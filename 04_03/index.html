@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Working with HTMX</title>
+    </head>
+    <body>
+        <h1>Hello from HTMX Challenge</h1>
+        <div
+            <!-- GET /magic on first hover, render into #trg, and replace target element with a transition -->
+            hx-get="/magic"
+            hx-trigger="mouseenter once"
+            hx-target="#trg"
+            hx-swap="outerHTML transition:true"
+        >
+            Hover for Magic!!!
+        </div>
+        <div id="trg"></div>
+        <script src="https://unpkg.com/htmx.org@2.0.2"></script>
+    </body>
+</html>

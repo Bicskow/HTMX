@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Working with HTMX</title>
+    </head>
+    <body>
+        <h1>Hello from HTMX!</h1>
+        <!-- hx-ext enables SSE support, sse-connect is the stream URL, sse-swap picks which event to render -->
+        <div
+            id="event-stream"
+            hx-ext="sse"
+            sse-connect="/events"
+            sse-swap="message"
+
+        >
+
+        </div>
+        <script src="https://unpkg.com/htmx.org@2.0.2"></script>
+        <script src="https://cdn.jsdelivr.net/npm/htmx-ext-sse@2.2.4" integrity="sha384-A986SAtodyH8eg8x8irJnYUk7i9inVQqYigD6qZ9evobksGNIXfeFvDwLSHcp31N" crossorigin="anonymous"></script>
+    </body>
+</html>

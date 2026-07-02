@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Working with HTMX</title>
+    </head>
+    <body>
+        <h1>Hello from HTMX Websockets!</h1>
+        <!-- HTMX replaces this element when the websocket message contains HTML with the same id (counter). -->
+        <p id="counter">Count: 0</p>
+        <div
+            hx-ext="ws"
+            ws-connect="ws://localhost:3000"            
+
+        >
+        <!-- Clicking this button sends a websocket message to the server. -->
+        <button ws-send>Increment</button>
+
+        </div>
+        <script src="https://unpkg.com/htmx.org@2.0.2"></script>
+        <script src="https://cdn.jsdelivr.net/npm/htmx-ext-ws@2.0.4" integrity="sha384-1RwI/nvUSrMRuNj7hX1+27J8XDdCoSLf0EjEyF69nacuWyiJYoQ/j39RT1mSnd2G" crossorigin="anonymous"></script>
+    </body>
+</html>
